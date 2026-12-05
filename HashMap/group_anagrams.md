@@ -2,7 +2,32 @@
 
 [Problem Link](https://www.geeksforgeeks.org/problems/print-anagrams-together/1)
 
+```
+import java.util.*;
 
+public class practice {
+   public static void main(String args[]) {
+    String arr[]={"eat","tea","tan","ate","nat","bat"};
+    HashMap<String,List<String>> hm=new HashMap<>();
+    for(String s:arr){
+        int freq[]=new int[26];
+        for(int i=0;i<s.length();i++){
+            freq[s.charAt(i)-'a']++;
+        }
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<26;i++){
+            char ch=(char)freq[i];
+            sb.append(ch);
+        }
+        hm.putIfAbsent(sb.toString(),new ArrayList<String>());
+        hm.get(sb.toString()).add(s);
+    }
+    for(String key:hm.keySet()){
+        System.out.println(hm.get(key));
+    }
+   }
+}
+```
 ```
 class Solution {
     public List<List<String>> groupAnagrams(String[] arr) {
