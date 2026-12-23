@@ -2,6 +2,48 @@
 
 [Problem Link](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
 
+
+```
+class Solution {
+    ListNode reverse(ListNode head){
+        if(head==null || head.next==null){
+            return head;
+        }
+        ListNode prev=null;
+        ListNode curr=head;
+        ListNode nextnode=head;
+        while(nextnode!=null){
+            nextnode=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=nextnode;
+        }
+        return prev;
+    }
+    ListNode remove_node(ListNode head,int n){
+        int i=1;
+        ListNode temp=head;
+        if(n==1){
+            return head.next;
+        }
+        while(i<n-1 && temp!=null){
+            temp=temp.next;
+            i++;
+        }
+        if(temp==null || temp.next==null){
+            return head;
+        }
+        temp.next=temp.next.next;
+        return head;
+    }
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+       head=reverse(head);
+       head=remove_node(head,n);
+       head=reverse(head);
+       return head;
+    }
+}
+```
 ```
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
