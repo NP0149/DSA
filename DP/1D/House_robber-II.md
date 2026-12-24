@@ -2,6 +2,32 @@
 
 [Problem Link](https://leetcode.com/problems/house-robber-ii/)
 
+```
+class Solution {
+    int find(int arr[],int indx,int end,int dp[]){
+        if(indx>end){
+            return 0;
+        }
+        if(dp[indx]!=-1){
+            return dp[indx];
+        }
+       int notpick=find(arr,indx+1,end,dp);
+       int pick=arr[indx]+find(arr,indx+2,end,dp);
+       return dp[indx]=Math.max(pick,notpick);
+    }
+    public int rob(int[] arr) {
+        if(arr.length==1){
+            return arr[0];
+        }
+        int dp1[]=new int[arr.length];
+        int dp2[]=new int[arr.length];
+        Arrays.fill(dp1,-1);
+        Arrays.fill(dp2,-1);
+        return Math.max(find(arr,0,arr.length-2,dp1),find(arr,1,arr.length-1,dp2));
+    }
+}
+```
+
 
 ## Approach-I
 
