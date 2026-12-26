@@ -77,6 +77,69 @@ class Solution {
 
 ```
 ```
+class Solution {
+    int parent[];
+    int size[];
+    int find_parent(int node){
+        if(parent[node]==node){
+            return node;
+        }
+        return parent[node]=find_parent(parent[node]);
+    }
+    void union(int x,int y){
+        int p1=find_parent(x);
+        int p2=find_parent(y);
+        if(p1!=p2){
+            if(size[p1]>size[p2]){
+                size[p1]+=size[p2];
+                parent[p2]=p1;
+            }
+            else{
+                parent[p1]=p2;
+                size[p2]+=size[p1];
+            }
+        }
+        return;
+    }
+    public int numIslands(char[][] grid) {
+       int n=grid[0].length;
+       int m=grid.length;
+       parent=new int[m*n];
+       size=new int[m*n];
+       for(int i=0;i<m*n;i++){
+        parent[i]=i;
+        size[i]=1;
+       }
+       for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            if(grid[i][j]=='1'){
+                  int curr=i*n+j;
+                  for(int k=-1;k<=1;k++){
+                    for(int t=-1;t<=1;t++){
+                        int newr=i+k;
+                        int newc=j+t;
+                        if(newr>=0 && newr<m && newc>=0 && newc<n && grid[newr][newc]=='1'){
+                            int newone=newr*n+newc;
+                            union(curr,newone);
+                        }
+                    }
+                  }
+            }
+        }
+       }
+       int count=0;
+       for(int i=0;i<parent.length;i++){
+        if(grid[i/n][i%n]=='1' && parent[i]==i){
+            count++;
+        }
+       }
+       return count;
+    }
+}
+
+
+```
+```
     public static void main(String args[]){
         int grid[][]={{1,1,1,0,1},{1,0,0,0,0},{1,1,1,0,1},{0,0,0,1,1}};
         int visited[][]=new int[grid.length][grid[0].length];
