@@ -33,3 +33,25 @@ class Solution {
 Time:O(n log n)
 
 Space:O(n)
+
+```
+class Solution {
+    public List<List<Integer>> merge(List<List<Integer>> intervals) {
+        // Your code goes here
+        List<List<Integer>> ans=new ArrayList<>();
+        if(intervals.isEmpty()){
+            return ans;
+        }
+        for(List<Integer> li:intervals){
+            if(ans.isEmpty() || ans.get(ans.size()-1).get(1)<li.get(0)){
+                ans.add(li);
+            }
+            else{
+                int max=Math.max(li.get(1),ans.get(ans.size()-1).get(1));
+                ans.get(ans.size()-1).set(1,max);
+            }
+        }
+        return ans;
+    }
+}
+```
