@@ -76,7 +76,42 @@ class Solution {
 
 
 ```
+```
+    public static void main(String args[]){
+        int grid[][]={{1,1,1,0,1},{1,0,0,0,0},{1,1,1,0,1},{0,0,0,1,1}};
+        int visited[][]=new int[grid.length][grid[0].length];
+        int count=0;
+       for(int i=0;i<grid.length;i++){
+           for(int j=0;j<grid[0].length;j++){
+               if(grid[i][j]==1 && visited[i][j]!=1){
+                   count++;
+                  Queue<int[]> q=new LinkedList<>();
+                  q.offer(new int[]{i,j});
+                  while(!q.isEmpty()){
+                      int arr[]=q.poll();
+                      int row=arr[0];
+                      int col=arr[1];
+                      for(int k=-1;k<=1;k++){
+                          for(int t=-1;t<=1;t++){
+                              int newr=row+k;
+                              int newc=col+t;
+                              if(newr>=0 && newr<grid.length && newc>=0 && newc<grid[0].length &&
+                                 visited[newr][newc]!=1 && grid[newr][newc]==1){
+                                  visited[newr][newc]=1;
+                                  q.offer(new int[]{newr,newc});
+                              }
+                          }
+                      }
+                  }
+               }
+           }
+       }
+        System.out.println(count);
 
+    }
+}
+
+```
 ```
 class Solution {
     static int rows[]={-1,0,1,0};
