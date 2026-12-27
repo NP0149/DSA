@@ -3,6 +3,33 @@
 
 ```
 class Solution {
+    List<List<Integer>> ans=new ArrayList<>();
+    void find(int arr[],int target,int indx,List<Integer> li){
+        if(indx>=arr.length){
+            return;
+        }
+        if(target==0){
+            List<Integer> al=new ArrayList<>(li);
+            ans.add(al);
+            return;
+        }
+        find(arr,target,indx+1,li);
+        if(arr[indx]<=target){
+            li.add(arr[indx]);
+        find(arr,target-arr[indx],indx,li);
+        li.remove(li.size()-1);
+        }
+        return;
+    }
+    public List<List<Integer>> combinationSum(int[] arr, int target) {
+        List<Integer> li=new ArrayList<>();
+       find(arr,target,0,li);
+       return ans;
+    }
+}
+```
+```
+class Solution {
     List<List<Integer>> ans;
     void find(int arr[],int target,List<Integer> li,int indx){
        if(target==0){
