@@ -2,6 +2,49 @@
 
 [Problem Link](https://leetcode.com/problems/largest-rectangle-in-histogram/submissions/1853878161/)
 
+
+```
+class Solution {
+    public int largestRectangleArea(int[] arr) {
+       Stack<Integer> st=new Stack<>();
+       int pge[]=new int[arr.length];
+       for(int i=0;i<arr.length;i++){
+        while(!st.isEmpty() && arr[st.peek()]>arr[i]){
+         st.pop();
+        }
+        if(st.isEmpty()){
+       pge[i]=-1;
+        }
+        else{
+            pge[i]=st.peek();
+        }
+        st.push(i);
+       }
+       st.clear();
+       int nge[]=new int[arr.length];
+       for(int i=arr.length-1;i>=0;i--){
+        while(!st.isEmpty() && arr[st.peek()]>=arr[i]){
+            st.pop();
+        }
+        if(st.isEmpty()){
+            nge[i]=arr.length;
+        }
+        else{
+            nge[i]=st.peek();
+        }
+        st.push(i);
+       }
+       long maxarea=Long.MIN_VALUE;
+       for(int i=0;i<arr.length;i++){
+       int len=nge[i]-pge[i]-1;
+       long area=len*arr[i];
+       maxarea=Math.max(maxarea,area);
+       }
+       return (int)maxarea;
+    }
+}
+
+```
 ```
 class Solution {
     static int[] findnse(int arr[]){
